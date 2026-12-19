@@ -4,7 +4,11 @@ services:
     env: node
     plan: free
     buildCommand: ""
-    startCommand: node server/server.js
+    startCommand: npm start
     envVars:
       - key: NODE_VERSION
         value: 22.11.0
+      - key: TMDB_API_KEY
+        sync: false
+      - key: KINOPOISK_API_KEY
+        sync: false

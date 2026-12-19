@@ -8,27 +8,6 @@
 </head>
 <body data-page="search">
 
-<div class="api-welcome-overlay" id="apiWelcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="apiWelcomeHeading" hidden>
-  <div class="api-welcome-card">
-    <div class="api-welcome-kicker">CINEVA · ПЕРВЫЙ ЗАПУСК</div>
-    <h2 id="apiWelcomeHeading">Подключить источники кино</h2>
-    <p>Ключи нужны для поиска фильмов, сериалов и людей. Введённые значения сохраняются в локальном хранилище браузера, а не в HTML-файле.</p>
-    <div class="setting-field">
-      <label for="welcomeTmdbKey">TMDB API Key (необязательно)</label>
-      <input id="welcomeTmdbKey" type="password" autocomplete="off" placeholder="Оставь пустым, чтобы пропустить TMDB">
-    </div>
-    <div class="setting-field">
-      <label for="welcomeKpKey">Кинопоиск API Key (необязательно)</label>
-      <input id="welcomeKpKey" type="password" autocomplete="off" placeholder="Оставь пустым, чтобы пропустить Кинопоиск">
-    </div>
-    <p class="api-welcome-note">Можно подключить только один источник или отказаться от обоих. Без API оценивание останется доступно в режиме ручного ввода.</p>
-    <div class="api-welcome-actions">
-      <button class="site-btn primary" id="apiWelcomeSaveBtn" type="button">Продолжить с выбранными источниками</button>
-      <button class="site-btn" id="apiWelcomeManualBtn" type="button">Продолжить без API</button>
-    </div>
-  </div>
-</div>
-
 <div class="site-shell">
   <div class="site-topbar">
     <a href="index.html" class="site-logo" aria-label="CINEVA — главная">
@@ -42,7 +21,7 @@
     </form>
     <div style="display:flex;align-items:center;gap:8px">
       <button class="site-btn" id="randomMovieBtn" type="button" title="Случайный популярный фильм">🎲 Случайное</button>
-      <button class="site-btn" id="settingsBtn" type="button" title="Настройки API">⚙️ Настройки API</button>
+      <button class="site-btn" id="settingsBtn" type="button" title="Статус каталогов">⚙️ Статус каталогов</button>
     </div>
   </div>
   <nav class="site-nav" aria-label="Основная навигация">
@@ -85,31 +64,19 @@
 
 <div class="settings-overlay" id="settingsOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
   <div class="settings-card">
-    <h2 id="settingsHeading">Настройки API</h2>
-    <p>Укажи ключи источников, которые нужно подключить. Если оставить поле пустым, этот источник будет отключён; оба поля можно оставить пустыми и пользоваться ручным вводом.</p>
-    <div class="setting-field">
-      <label for="settingTmdbKey">API-ключ TMDB (v3 auth token / key)</label>
-      <input id="settingTmdbKey" type="text" placeholder="TMDB API v3 Key">
-    </div>
-    <div class="setting-field">
-      <label for="settingKpKey">API-ключ Кинопоиска (kinopoiskapiunofficial)</label>
-      <input id="settingKpKey" type="text" placeholder="Kinopoisk Unofficial API Key">
-    </div>
-    <div class="settings-warning">Ключи сохраняются локально в вашем браузере (LocalStorage).</div>
+    <h2 id="settingsHeading">Подключение к каталогам</h2>
     <div class="api-check-panel">
       <div class="api-check-title">Состояние источников</div>
-      <div id="apiCheckStatus" class="api-check-status" role="status" aria-live="polite">Проверь подключение, чтобы узнать, отвечают ли TMDB и Кинопоиск в этом браузере.</div>
+      <div id="apiCheckStatus" class="api-check-status" role="status" aria-live="polite">Проверьте, отвечают ли TMDB и Кинопоиск.</div>
       <button class="site-btn" id="checkApiBtn" type="button">Проверить подключение</button>
     </div>
     <div class="settings-actions">
-      <button class="site-btn" id="settingsResetDefault" type="button">Удалить сохранённые ключи</button>
       <button class="site-btn" id="settingsCloseBtn" type="button">Закрыть</button>
-      <button class="site-btn primary" id="settingsSaveBtn" type="button">Сохранить</button>
     </div>
   </div>
 </div>
 
-<footer class="site-footer">CINEVA — независимый проект о кино. Данные карточек, рейтинги и изображения загружаются через API Кинопоиска и TMDB. CINEVA не связан с Кинопоиском или TMDB. Для публичного запуска перенеси ключ API на сервер.</footer>
+<footer class="site-footer">CINEVA — независимый проект о кино. Данные карточек, рейтинги и изображения загружаются через API Кинопоиска и TMDB. CINEVA не связан с Кинопоиском или TMDB.</footer>
 
 <div class="toast-container" id="toastContainer"></div>
 <button class="scroll-top" id="scrollTopBtn" type="button" title="Наверх" aria-label="Прокрутить наверх">↑</button>

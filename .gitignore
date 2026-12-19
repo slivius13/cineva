@@ -1,0 +1,11 @@
+# Dependency directories
+node_modules/
+server/catalog-keys.local.json
+
+# SQLite WAL and temp files
+server/*.db-shm
+server/*.db-wal
+
+# OS files
+.DS_Store
+Thumbs.db

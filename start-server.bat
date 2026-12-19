@@ -18,5 +18,7 @@ echo.
 echo  Чтобы остановить сервер, просто закройте это окно.
 echo ===================================================================
 echo.
-node server\server.js
+pushd "%~dp0"
+node --experimental-sqlite server\server.js
+popd
 pause
